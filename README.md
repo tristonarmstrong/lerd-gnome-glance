@@ -28,7 +28,7 @@
 | 🔀 | **Two views** | A compact table or three columns. The extension remembers your choice |
 | 🌐 | **Sites** | State, PHP version and workers of each site. Click a site to open it |
 | 🗄️ | **Services** | Status, version and port. Worker units are grouped by site |
-| ⚙️ | **Workers** | Running and total counts for Queue, Horizon, Schedule, Reverb, Stripe and framework workers |
+| ⚙️ | **Workers** | Running and total counts for Queue, Horizon, Schedule, Reverb, Stripe and framework workers. Start or stop them, even if they never ran |
 | 📊 | **Resources** | CPU, memory, share of host memory and container count |
 | 🩺 | **Health** | nginx, DNS, watcher, PHP and Node, with a list of problems and a Heal button |
 | 🧹 | **Clean up** | Reclaims disk space. It always asks first |
@@ -144,7 +144,7 @@ make pack   # build the zip in dist/
 <details>
 <summary><b>Mock server states</b></summary>
 
-Select a state with `make mock SCENARIO=problems`. The states are `healthy-rich`, `problems`, `empty` and `down`.
+Select a state with `make mock SCENARIO=problems`. The states are `healthy-rich`, `problems`, `stopped-workers`, `empty` and `down`.
 
 To change the state while it runs:
 

@@ -282,3 +282,48 @@ test("a worktree worker unit keeps the worktree it belongs to", () => {
   assert.equal(g.worktree, "feat-login");
   assert.equal(g.worktreeDomain, "feat-login.shop.test");
 });
+
+// ── workers a site declares but does not run ───────────────────────────────
+
+// What lerd 2.0.2 replies for a site with two workers up and two never started.
+const crm = { name: "corecrm", domain: "crm.test", fpm_running: true,
+  has_horizon: true, horizon_running: true, has_reverb: true, reverb_running: true,
+  has_schedule_worker: true, framework_workers: [{ name: "vite", label: "Vite" }] };
+const crmUnits = [
+  { name: "reverb-corecrm", status: "active", reverb_site: "corecrm" },
+  { name: "horizon-corecrm", status: "active", horizon_site: "corecrm" }
+];
+
+test("stopped workers lerd lists no unit for are still offered", () => {
+  const s = Model.summarize({ status, sites: [crm], services: crmUnits });
+  assert.deepEqual(s.workers.idle.map(w => [w.name, w.kind, w.worker, w.domain, w.status]), [
+    ["schedule-corecrm", "schedule", "schedule", "crm.test", "stopped"],
+    ["vite-corecrm", "framework", "vite", "crm.test", "stopped"]
+  ]);
+});
+
+test("a stopped worker is neither a problem nor a service", () => {
+  const s = Model.summarize({ status, sites: [crm], services: crmUnits });
+  assert.equal(s.level, "ok");
+  assert.deepEqual(Model.issues(s), []);
+  assert.equal(s.services.total, 2);
+});
+
+test("a stopped worker lerd does list is not added twice", () => {
+  const s = Model.summarize({ status, sites: [crm], services: [...crmUnits,
+    { name: "schedule-corecrm", status: "failed", schedule_worker_site: "corecrm" },
+    { name: "vite-corecrm", status: "inactive", worker_site: "corecrm", worker_name: "vite" }] });
+  assert.deepEqual(s.workers.idle, []);
+});
+
+test("a worktree's unit does not hide the parent's stopped worker", () => {
+  const s = Model.summarize({ status, sites: [crm], services: [...crmUnits,
+    { name: "vite-corecrm-feat", status: "active", worker_site: "corecrm", worker_name: "vite", worker_worktree: "feat" }] });
+  assert.ok(s.workers.idle.some(w => w.name === "vite-corecrm"));
+});
+
+test("a paused site offers no workers to start, a sleeping worker says so", () => {
+  assert.deepEqual(Model.idleWorkers([{ ...crm, paused: true }], []), []);
+  const [row] = Model.idleWorkers([{ name: "a", domain: "a.test", has_queue_worker: true, idle_suspended_workers: ["queue"] }], []);
+  assert.equal(row.status, "asleep");
+});

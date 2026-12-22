@@ -28,7 +28,7 @@
 | 🔀 | **两种视图** | 紧凑表格或三栏布局，自动记住你的选择 |
 | 🌐 | **站点** | 显示每个站点的状态、PHP 版本和 Worker，点击即可打开 |
 | 🗄️ | **服务** | 显示状态、版本和端口，Worker 单元按站点分组 |
-| ⚙️ | **Worker** | 统计 Queue、Horizon、Schedule、Reverb、Stripe 和框架 Worker 的运行数与总数 |
+| ⚙️ | **Worker** | 统计 Queue、Horizon、Schedule、Reverb、Stripe 和框架 Worker 的运行数与总数，并可启动或停止，包括从未运行过的 Worker |
 | 📊 | **资源占用** | CPU、内存、占主机内存的比例以及容器数量 |
 | 🩺 | **健康状态** | 检查 nginx、DNS、watcher、PHP 和 Node，列出问题并提供修复按钮 |
 | 🧹 | **磁盘清理** | 回收磁盘空间，执行前始终需要确认 |
@@ -144,7 +144,7 @@ make pack   # 在 dist/ 中生成 zip 包
 <details>
 <summary><b>模拟服务的状态</b></summary>
 
-使用 `make mock SCENARIO=problems` 选择状态。可选值为 `healthy-rich`、`problems`、`empty` 和 `down`。
+使用 `make mock SCENARIO=problems` 选择状态。可选值为 `healthy-rich`、`problems`、`stopped-workers`、`empty` 和 `down`。
 
 在运行过程中切换状态：
 ```sh

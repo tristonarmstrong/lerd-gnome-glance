@@ -98,6 +98,20 @@ export const scenarios = {
         version: {current: '2.0.2', latest: '2.1.0', has_update: true},
         disk: {available: true, reclaimable_bytes: 1698428113, images: [{}, {}, {}]},
     },
+    // Two workers up, two that were never started, so lerd lists no unit for them.
+    'stopped-workers': {
+        status: status(),
+        sites: [site('corecrm', {has_horizon: true, horizon_running: true, has_reverb: true, reverb_running: true, has_schedule_worker: true, framework_workers: [{name: 'vite', label: 'Vite'}]})],
+        services: [
+            service('redis', 'v7', 6379),
+            unit('reverb-corecrm', {reverb_site: 'corecrm'}),
+            unit('horizon-corecrm', {horizon_site: 'corecrm'}),
+        ],
+        'workers/health': {unhealthy: []},
+        stats: stats(1.2, 0.9, 7),
+        version: current,
+        disk: quietDisk,
+    },
     empty: {
         status: status({php_fpms: [{version: '8.5', running: true}], php_default: '8.5'}),
         sites: [],

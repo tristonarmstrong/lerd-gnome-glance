@@ -171,3 +171,20 @@ test("a site with no usable domain opens nothing", () => {
   assert.equal(Actions.siteUrl(null), "");
   assert.equal(Actions.siteUrl(site({ domain: "shop.test; rm -rf ~" })), "");
 });
+
+test("a kind acts on its only worker, and names it", () => {
+  const up = Actions.kindActions("queue", [worker({ label: "queue" })]);
+  assert.equal(up[0].path, "/api/sites/shop.test/queue:stop");
+  assert.equal(up[0].label, "Stop queue on shop");
+  const vite = Actions.kindActions("framework", [worker({ kind: "framework", worker: "vite", label: "Vite", up: false })]);
+  assert.equal(vite[0].path, "/api/sites/shop.test/worker:vite:start");
+  assert.equal(vite[0].label, "Start Vite on shop");
+});
+
+test("a kind with several workers only starts the one that is stopped", () => {
+  const other = { site: "blog", domain: "blog.test", label: "queue" };
+  const one = Actions.kindActions("queue", [worker({ label: "queue" }), worker({ ...other, up: false })]);
+  assert.equal(one[0].path, "/api/sites/blog.test/queue:start");
+  assert.deepEqual(Actions.kindActions("queue", [worker(), worker(other)]), []);
+  assert.deepEqual(Actions.kindActions("queue", [worker({ up: false }), worker({ ...other, up: false })]), []);
+});
