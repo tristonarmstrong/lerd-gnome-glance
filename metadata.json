@@ -1,0 +1,8 @@
+{
+  "uuid": "lerd-glance@tristonarmstrong.github.io",
+  "name": "Lerd Glance",
+  "description": "Your lerd environment at a glance in the top bar: sites, services, workers and resources.\n\nTalks to the lerd dashboard on your own machine (http://127.0.0.1:7073 by default).",
+  "settings-schema": "org.gnome.shell.extensions.lerd-glance",
+  "shell-version": ["48", "49", "50", "51"],
+  "url": "https://github.com/tristonarmstrong/lerd-gnome-glance"
+}

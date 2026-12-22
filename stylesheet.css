@@ -1,0 +1,537 @@
+/* Lerd Glance. One file for both shell styles: the extension adds
+ * `lerd-light` to its own actors when the shell is light. Colour carries state
+ * only; the hues follow the lerd dashboard. */
+
+/* ── Panel ─────────────────────────────────────────────────────────────── */
+
+.lerd-badge {
+    /* Past the padding that the shell gives a status icon. */
+    margin-right: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 6px;
+    border: 1px solid #000000;
+}
+
+.lerd-badge.lerd-light {
+    border-color: #ffffff;
+}
+
+/* ── Popup frame ───────────────────────────────────────────────────────── */
+
+.lerd-root {
+    padding: 8px;
+    spacing: 10px;
+}
+
+.lerd-root.lerd-table {
+    width: 384px;
+}
+
+.lerd-root.lerd-wide {
+    width: 704px;
+}
+
+.lerd-view,
+.lerd-content,
+.lerd-stack {
+    spacing: 8px;
+}
+
+.lerd-table-scroll {
+    max-height: 640px;
+}
+
+/* A thin handle in the card's padding, clear of the text. */
+.lerd-scroll StScrollBar {
+    min-width: 6px;
+    min-height: 6px;
+    padding: 0;
+}
+
+.lerd-scroll StScrollBar StButton#vhandle {
+    min-width: 4px;
+    border-radius: 4px;
+    margin: 0 1px;
+}
+
+.lerd-column-scroll {
+    max-height: 420px;
+}
+
+.lerd-attention-scroll {
+    max-height: 176px;
+}
+
+.lerd-columns {
+    spacing: 10px;
+}
+
+.lerd-header {
+    spacing: 8px;
+    padding: 0 2px 0 8px;
+}
+
+.lerd-title {
+    font-size: 1.27em;
+    font-weight: 800;
+}
+
+.lerd-version {
+    padding-top: 3px;
+}
+
+.lerd-update {
+    spacing: 5px;
+}
+
+.lerd-toggle {
+    padding: 5px;
+    border: 2px solid transparent;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.lerd-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.lerd-toggle:focus {
+    border-color: -st-accent-color;
+}
+
+.lerd-footer {
+    spacing: 8px;
+}
+
+.lerd-root .lerd-button:focus {
+    border-color: -st-accent-color;
+}
+
+.lerd-root .lerd-button {
+    padding: 6px 10px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+}
+
+.lerd-button-box {
+    spacing: 8px;
+}
+
+/* ── Type ──────────────────────────────────────────────────────────────── */
+
+.lerd-numeric {
+    font-feature-settings: "tnum";
+}
+
+.lerd-strong {
+    font-weight: bold;
+}
+
+.lerd-dim {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+.lerd-caption {
+    font-size: 0.85em;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.lerd-state {
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+/* ── Cards ─────────────────────────────────────────────────────────────── */
+
+.lerd-card {
+    padding: 8px 10px;
+    spacing: 4px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.055);
+}
+
+.lerd-card-head {
+    spacing: 8px;
+    padding: 0 6px;
+    min-height: 20px;
+}
+
+.lerd-card-title {
+    font-size: 0.85em;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.68);
+}
+
+.lerd-pill {
+    font-size: 0.8em;
+    font-weight: bold;
+    padding: 1px 8px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.09);
+}
+
+.lerd-list {
+    spacing: 1px;
+}
+
+.lerd-meters {
+    spacing: 8px;
+}
+
+.lerd-meter {
+    spacing: 6px;
+    padding: 9px 14px;
+}
+
+.lerd-track {
+    height: 4px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.11);
+}
+
+.lerd-fill {
+    border-radius: 4px;
+}
+
+/* ── Rows ──────────────────────────────────────────────────────────────── */
+
+/* The border is always there, so the focus ring does not move anything. */
+.lerd-row-main {
+    padding: 0 4px;
+    height: 24px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+}
+
+.lerd-row-tall .lerd-row-main {
+    height: 38px;
+}
+
+.lerd-row-worker .lerd-row-main {
+    height: 22px;
+}
+
+.lerd-row:hover .lerd-row-main {
+    background-color: rgba(255, 255, 255, 0.075);
+}
+
+.lerd-row-main:focus {
+    border-color: -st-accent-color;
+}
+
+.lerd-link:hover .lerd-name {
+    text-decoration: underline;
+}
+
+.lerd-row-content {
+    spacing: 8px;
+}
+
+.lerd-two-line {
+    spacing: 1px;
+}
+
+.lerd-sub {
+    spacing: 7px;
+}
+
+.lerd-detail {
+    spacing: 8px;
+}
+
+/* At least as wide as two verbs, so they never cover a name. */
+.lerd-reserve {
+    min-width: 52px;
+}
+
+.lerd-row-worker .lerd-reserve {
+    min-width: 0;
+}
+
+.lerd-wide .lerd-row-tall .lerd-actions {
+    padding-top: 2px;
+}
+
+.lerd-two-line-head {
+    spacing: 8px;
+}
+
+.lerd-col-php {
+    width: 26px;
+}
+
+/* Keeps the PHP versions in one column whatever the worker icons. */
+.lerd-table .lerd-col-workers {
+    min-width: 80px;
+}
+
+.lerd-col-version {
+    min-width: 56px;
+}
+
+.lerd-col-port {
+    min-width: 40px;
+}
+
+.lerd-wide .lerd-col-version,
+.lerd-wide .lerd-col-port {
+    min-width: 0;
+}
+
+.lerd-actions {
+    spacing: 2px;
+    padding-right: 3px;
+}
+
+.lerd-action {
+    width: 20px;
+    height: 18px;
+    border: 2px solid transparent;
+    border-radius: 7px;
+}
+
+.lerd-action:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.lerd-action:focus {
+    border-color: -st-accent-color;
+}
+
+.lerd-icon {
+    icon-size: 14px;
+}
+
+.lerd-workers {
+    spacing: 5px;
+}
+
+.lerd-workers .lerd-icon,
+.lerd-sub .lerd-icon {
+    icon-size: 12px;
+}
+
+.lerd-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 8px;
+}
+
+.lerd-line {
+    spacing: 8px;
+    padding: 0 6px;
+    min-height: 24px;
+}
+
+.lerd-subhead {
+    font-size: 0.8em;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.55);
+    padding: 7px 6px 1px 6px;
+}
+
+.lerd-group-title {
+    font-size: 0.85em;
+    color: rgba(255, 255, 255, 0.62);
+    padding: 3px 6px 0 6px;
+}
+
+.lerd-chips {
+    spacing: 6px;
+    padding: 2px 6px;
+}
+
+.lerd-chip {
+    spacing: 6px;
+    padding: 2px 10px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.07);
+    font-size: 0.9em;
+}
+
+.lerd-chip.lerd-tone-bad {
+    background-color: rgba(248, 113, 113, 0.18);
+}
+
+.lerd-php-lines {
+    spacing: 2px;
+}
+
+.lerd-php {
+    spacing: 12px;
+}
+
+.lerd-php-version {
+    spacing: 5px;
+}
+
+.lerd-default {
+    font-weight: 800;
+}
+
+.lerd-grid {
+    spacing: 10px;
+}
+
+.lerd-issue {
+    min-height: 22px;
+}
+
+/* ── Placeholder, tooltip, dialog ──────────────────────────────────────── */
+
+.lerd-placeholder {
+    spacing: 6px;
+    padding: 24px 10px;
+}
+
+.lerd-placeholder-icon {
+    icon-size: 48px;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 4px;
+}
+
+.lerd-placeholder-title {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.lerd-command {
+    font-family: monospace;
+    padding: 4px 12px;
+    margin-top: 4px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.09);
+}
+
+.lerd-tooltip {
+    color: #ffffff;
+    background-color: rgba(20, 20, 24, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 6px 11px;
+    max-width: 300px;
+    font-feature-settings: "tnum";
+}
+
+.lerd-dialog {
+    max-width: 28em;
+}
+
+/* ── State ─────────────────────────────────────────────────────────────── */
+
+.lerd-tone-ok { color: #10b981; }
+.lerd-tone-warn { color: #facc15; }
+.lerd-tone-bad { color: #f87171; }
+.lerd-tone-idle { color: #38bdf8; }
+.lerd-tone-muted { color: #a1a1aa; }
+.lerd-tone-worker-queue { color: #f59e0b; }
+.lerd-tone-worker-horizon { color: #f59e0b; }
+.lerd-tone-worker-schedule { color: #10b981; }
+.lerd-tone-worker-reverb { color: #38bdf8; }
+.lerd-tone-worker-stripe { color: #a78bfa; }
+.lerd-tone-worker-framework { color: #818cf8; }
+
+.lerd-dot.lerd-tone-ok,
+.lerd-fill.lerd-tone-ok,
+.lerd-badge.lerd-tone-ok { background-color: #10b981; }
+.lerd-dot.lerd-tone-warn,
+.lerd-fill.lerd-tone-warn,
+.lerd-badge.lerd-tone-warn { background-color: #facc15; }
+.lerd-dot.lerd-tone-bad,
+.lerd-fill.lerd-tone-bad,
+.lerd-badge.lerd-tone-bad { background-color: #f87171; }
+.lerd-dot.lerd-tone-idle,
+.lerd-fill.lerd-tone-idle,
+.lerd-badge.lerd-tone-idle { background-color: #38bdf8; }
+.lerd-dot.lerd-tone-muted,
+.lerd-fill.lerd-tone-muted,
+.lerd-badge.lerd-tone-muted { background-color: #a1a1aa; }
+
+.lerd-action.lerd-failed,
+.lerd-root .lerd-button.lerd-failed {
+    color: #f87171;
+    background-color: rgba(248, 113, 113, 0.2);
+}
+
+/* ── Light shell ───────────────────────────────────────────────────────── */
+
+.lerd-light .lerd-dim,
+.lerd-light .lerd-card-title {
+    color: rgba(0, 0, 6, 0.68);
+}
+
+.lerd-light .lerd-caption,
+.lerd-light .lerd-group-title {
+    color: rgba(0, 0, 6, 0.64);
+}
+
+.lerd-light .lerd-subhead {
+    color: rgba(0, 0, 6, 0.6);
+}
+
+.lerd-light .lerd-placeholder-icon {
+    color: rgba(0, 0, 6, 0.5);
+}
+
+.lerd-light .lerd-card {
+    background-color: rgba(0, 0, 6, 0.045);
+}
+
+.lerd-light .lerd-toggle,
+.lerd-light .lerd-pill,
+.lerd-light .lerd-chip,
+.lerd-light .lerd-command {
+    background-color: rgba(0, 0, 6, 0.07);
+}
+
+.lerd-light .lerd-track {
+    background-color: rgba(0, 0, 6, 0.1);
+}
+
+.lerd-light .lerd-toggle:hover,
+.lerd-light .lerd-action:hover {
+    background-color: rgba(0, 0, 6, 0.12);
+}
+
+.lerd-light .lerd-row:hover .lerd-row-main {
+    background-color: rgba(0, 0, 6, 0.065);
+}
+
+.lerd-light .lerd-chip.lerd-tone-bad {
+    background-color: rgba(185, 28, 28, 0.13);
+}
+
+.lerd-light .lerd-tone-ok { color: #047857; }
+.lerd-light .lerd-tone-warn { color: #a16207; }
+.lerd-light .lerd-tone-bad { color: #b91c1c; }
+.lerd-light .lerd-tone-idle { color: #0369a1; }
+.lerd-light .lerd-tone-muted { color: #4b5563; }
+.lerd-light .lerd-tone-worker-queue { color: #b45309; }
+.lerd-light .lerd-tone-worker-horizon { color: #b45309; }
+.lerd-light .lerd-tone-worker-schedule { color: #047857; }
+.lerd-light .lerd-tone-worker-reverb { color: #0369a1; }
+.lerd-light .lerd-tone-worker-stripe { color: #6d28d9; }
+.lerd-light .lerd-tone-worker-framework { color: #4338ca; }
+
+.lerd-light .lerd-dot.lerd-tone-ok,
+.lerd-light .lerd-fill.lerd-tone-ok,
+.lerd-badge.lerd-light.lerd-tone-ok { background-color: #047857; }
+.lerd-light .lerd-dot.lerd-tone-warn,
+.lerd-light .lerd-fill.lerd-tone-warn,
+.lerd-badge.lerd-light.lerd-tone-warn { background-color: #a16207; }
+.lerd-light .lerd-dot.lerd-tone-bad,
+.lerd-light .lerd-fill.lerd-tone-bad,
+.lerd-badge.lerd-light.lerd-tone-bad { background-color: #b91c1c; }
+.lerd-light .lerd-dot.lerd-tone-idle,
+.lerd-light .lerd-fill.lerd-tone-idle,
+.lerd-badge.lerd-light.lerd-tone-idle { background-color: #0369a1; }
+.lerd-light .lerd-dot.lerd-tone-muted,
+.lerd-light .lerd-fill.lerd-tone-muted,
+.lerd-badge.lerd-light.lerd-tone-muted { background-color: #4b5563; }
+
+.lerd-light .lerd-action.lerd-failed,
+.lerd-light.lerd-root .lerd-button.lerd-failed {
+    color: #b91c1c;
+    background-color: rgba(185, 28, 28, 0.14);
+}

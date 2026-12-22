@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.lerd-glance.view">
+    <value nick="table" value="0"/>
+    <value nick="columns" value="1"/>
+  </enum>
+  <schema id="org.gnome.shell.extensions.lerd-glance" path="/org/gnome/shell/extensions/lerd-glance/">
+    <key name="endpoint" type="s">
+      <default>'http://127.0.0.1:7073'</default>
+      <summary>Address of the lerd dashboard API</summary>
+    </key>
+    <key name="dashboard-url" type="s">
+      <default>'http://lerd.localhost'</default>
+      <summary>Address the Open dashboard button opens</summary>
+    </key>
+    <key name="view" enum="org.gnome.shell.extensions.lerd-glance.view">
+      <default>'table'</default>
+      <summary>Popup view</summary>
+    </key>
+    <key name="poll-interval-closed" type="u">
+      <range min="1" max="3600"/>
+      <default>30</default>
+      <summary>Seconds between refreshes while the popup is closed</summary>
+    </key>
+    <key name="poll-interval-open" type="u">
+      <range min="1" max="3600"/>
+      <default>5</default>
+      <summary>Seconds between refreshes while the popup is open</summary>
+    </key>
+  </schema>
+</schemalist>
